@@ -6,9 +6,6 @@
 
 [中文](#中文) · [English](#english)
 
-> 发布前请将文中的 `YOUR_GITHUB_USERNAME` 替换为你的 GitHub 用户名。  
-> Before publishing, replace `YOUR_GITHUB_USERNAME` with your GitHub username.
-
 ---
 
 ## 中文
@@ -70,26 +67,26 @@ Done Auditor 把这个过程变成闭环：
 先把仓库地址中的用户名替换成实际 GitHub 用户名：
 
 ```bash
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor
+npx skills add liyifan347-lab/done-auditor --skill done-auditor
 ```
 
 交互界面会让你选择 Agent 和项目级/全局安装。也可以直接指定：
 
 ```bash
 # Codex，全局安装
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a codex -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a codex -y
 
 # Claude Code，全局安装
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a claude-code -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a claude-code -y
 
 # GitHub Copilot，全局安装
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a github-copilot -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a github-copilot -y
 
 # Cursor，全局安装
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a cursor -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a cursor -y
 
 # Gemini CLI，全局安装
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a gemini-cli -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a gemini-cli -y
 ```
 
 省略 `-g` 即安装到当前项目。若 Agent 对符号链接支持不稳定，可增加 `--copy`。
@@ -108,14 +105,14 @@ npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a gemi
 
 ```bash
 # 以 Codex 全局目录为例
-git clone https://github.com/YOUR_GITHUB_USERNAME/done-auditor.git \
+git clone https://github.com/liyifan347-lab/done-auditor.git \
   ~/.agents/skills/done-auditor
 ```
 
 将目标目录替换为表中对应路径即可。Claude Code 的目录与触发方式见其[官方 Skills 文档](https://code.claude.com/docs/en/slash-commands)；GitHub Copilot 支持的目录见其[官方 Agent Skills 文档](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)；Cursor 见[官方 Agent Skills 页面](https://cursor.com/docs/skills)；Gemini CLI 也支持直接运行：
 
 ```bash
-gemini skills install https://github.com/YOUR_GITHUB_USERNAME/done-auditor
+gemini skills install https://github.com/liyifan347-lab/done-auditor
 ```
 
 > 重要：跨 Agent 兼容的是 `SKILL.md`、脚本、模板和完成审计流程。当前 `.codex/hooks.json` 生命周期安装只针对 Codex。其他 Agent 仍可显式调用 Skill 完成初始化、审计与文档同步。
@@ -271,17 +268,17 @@ It does not treat “files changed” as proof of completion. It asks the agent 
 This repository follows the open Agent Skills layout. The [`skills` CLI](https://www.skills.sh/docs/cli) can select the correct directory for many agents:
 
 ```bash
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor
+npx skills add liyifan347-lab/done-auditor --skill done-auditor
 ```
 
 Choose the agent and scope interactively, or install directly:
 
 ```bash
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a codex -y
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a claude-code -y
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a github-copilot -y
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a cursor -y
-npx skills add YOUR_GITHUB_USERNAME/done-auditor --skill done-auditor -g -a gemini-cli -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a codex -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a claude-code -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a github-copilot -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a cursor -y
+npx skills add liyifan347-lab/done-auditor --skill done-auditor -g -a gemini-cli -y
 ```
 
 Omit `-g` for a project installation. Add `--copy` if the target agent or filesystem handles symlinks poorly.
@@ -299,14 +296,14 @@ Omit `-g` for a project installation. Add `--copy` if the target agent or filesy
 Manual example for a global Codex installation:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/done-auditor.git \
+git clone https://github.com/liyifan347-lab/done-auditor.git \
   ~/.agents/skills/done-auditor
 ```
 
 Use the corresponding directory from the table for another agent. See the official documentation for [Claude Code](https://code.claude.com/docs/en/slash-commands), [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor](https://cursor.com/docs/skills), and [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/). Gemini CLI also supports:
 
 ```bash
-gemini skills install https://github.com/YOUR_GITHUB_USERNAME/done-auditor
+gemini skills install https://github.com/liyifan347-lab/done-auditor
 ```
 
 > Important: `SKILL.md`, the audit workflow, scripts, and templates are portable. The current lifecycle installer writes `.codex/hooks.json` and is Codex-specific. Other agents can still invoke the skill explicitly to initialize, audit, and synchronize documents.
