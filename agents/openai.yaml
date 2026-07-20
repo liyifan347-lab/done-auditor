@@ -1,0 +1,4 @@
+interface:
+  display_name: "Done Auditor"
+  short_description: "Verify completion and keep project docs synchronized"
+  default_prompt: "Use $done-auditor to verify this work is complete and synchronize the project documentation."
